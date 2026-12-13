@@ -21,10 +21,13 @@ async function request(path, options) {
 
 export const listDocuments = () => request('/documents')
 
-export function uploadDocument(file) {
+export const listPages = (id) => request(`/documents/${id}/pages`)
+
+export function uploadDocument(kind, files) {
+  const path = { pdf: '/documents', photo: '/documents/photos', audio: '/documents/audio' }[kind]
   const form = new FormData()
-  form.append('file', file)
-  return request('/documents', { method: 'POST', body: form })
+  files.forEach((file) => form.append(kind === 'photo' ? 'files' : 'file', file))
+  return request(path, { method: 'POST', body: form })
 }
 
 export const summariseDocument = (id) => request(`/documents/${id}/summary`, { method: 'POST' })

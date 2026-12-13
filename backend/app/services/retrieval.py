@@ -19,6 +19,7 @@ BATCH_SIZE = 50
 @dataclass
 class Match:
     document_id: int
+    kind: str
     filename: str
     page_number: int
     text: str
@@ -56,7 +57,7 @@ def search(db: Session, user_id: int, question: str, document_id: int | None) ->
     embed_missing_chunks(db, user_id, document_id)
     vector = embed_texts([f"task: question answering | query: {question}"])[0]
 
-    columns = (Document.id, Document.filename, Chunk.page_number, Chunk.text)
+    columns = (Document.id, Document.kind, Document.filename, Chunk.page_number, Chunk.text)
     if db.get_bind().dialect.name == "postgresql":
         distance = Chunk.embedding.cosine_distance(vector)
         query = own_chunks(select(*columns, 1 - distance), user_id, document_id)
@@ -64,8 +65,8 @@ def search(db: Session, user_id: int, question: str, document_id: int | None) ->
     else:
         # SQLite has no vector search, so compare in Python. Local use and tests only.
         query = own_chunks(select(*columns, Chunk.embedding), user_id, document_id)
-        rows = [(*row[:4], cosine_similarity(vector, row[4])) for row in db.execute(query)]
-        rows = sorted(rows, key=lambda row: row[4], reverse=True)[: settings.search_results]
+        rows = [(*row[:5], cosine_similarity(vector, row[5])) for row in db.execute(query)]
+        rows = sorted(rows, key=lambda row: row[5], reverse=True)[: settings.search_results]
 
     matches = [Match(*row) for row in rows]
     logger.info("Similarity scores: %s", [round(match.similarity, 3) for match in matches])

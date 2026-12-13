@@ -2,7 +2,7 @@
 
 import ssl
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
@@ -46,3 +46,14 @@ def create_tables(engine) -> None:
         with engine.begin() as connection:
             connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(engine)
+    add_missing_columns(engine)
+
+
+def add_missing_columns(engine) -> None:
+    """create_all never changes a table that exists, so add newer columns here."""
+    columns = {column["name"] for column in inspect(engine).get_columns("documents")}
+    if "kind" not in columns:
+        with engine.begin() as connection:
+            connection.execute(
+                text("ALTER TABLE documents ADD COLUMN kind VARCHAR(10) NOT NULL DEFAULT 'pdf'")
+            )

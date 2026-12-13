@@ -3,6 +3,7 @@ uvicorn==0.56.0
 python-multipart==0.0.34
 google-genai==3.9.0
 pypdf==7.3.1
+pillow==13.0.0
 pydantic-settings==2.16.4
 
 # Pure Python builds. Some Windows security policies block the compiled ones.

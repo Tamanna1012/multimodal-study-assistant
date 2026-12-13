@@ -1,3 +1,5 @@
+import { count } from '../labels.js'
+
 export default function DocumentList({ documents, selectedId, onSelect, loading, disabled }) {
   if (loading) return <p className="hint">Loading your notes…</p>
   if (documents.length === 0) return <p className="hint">No notes yet.</p>
@@ -23,12 +25,10 @@ export default function DocumentList({ documents, selectedId, onSelect, loading,
             disabled={disabled}
           >
             <span className="filename">{document.filename}</span>
-            <span className="hint">{pages(document.page_count)}</span>
+            <span className="hint">{count(document.kind, document.page_count)}</span>
           </button>
         </li>
       ))}
     </ul>
   )
 }
-
-export const pages = (count) => (count === 1 ? '1 page' : `${count} pages`)

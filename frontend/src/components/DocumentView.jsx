@@ -1,6 +1,7 @@
 import Markdown from 'react-markdown'
 import AskBox from './AskBox.jsx'
-import { pages } from './DocumentList.jsx'
+import { count } from '../labels.js'
+import NotesText from './NotesText.jsx'
 
 export default function DocumentView({ document, busy, onSummarise, onDelete }) {
   return (
@@ -8,7 +9,7 @@ export default function DocumentView({ document, busy, onSummarise, onDelete }) 
       <header>
         <div>
           <h2>{document.filename}</h2>
-          <p className="hint">{pages(document.page_count)}</p>
+          <p className="hint">{count(document.kind, document.page_count)}</p>
         </div>
         <button className="quiet" onClick={onDelete} disabled={busy !== ''}>
           Delete
@@ -17,10 +18,17 @@ export default function DocumentView({ document, busy, onSummarise, onDelete }) 
 
       {document.pages_without_text > 0 && (
         <p className="notice">
-          No text was found on {pages(document.pages_without_text)}. Scanned or image pages are not
+          No text was found on {count(document.kind, document.pages_without_text)}. Scanned or unreadable ones are not
           read.
         </p>
       )}
+
+      {document.kind !== 'pdf' && (
+        <p className="notice">
+          This text was read by AI and can contain mistakes. Check it before you study from it.
+        </p>
+      )}
+      <NotesText document={document} />
 
       {document.summary ? (
         <div className="summary">

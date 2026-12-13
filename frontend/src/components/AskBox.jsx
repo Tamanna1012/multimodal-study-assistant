@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { askQuestion } from '../api.js'
+import { place } from '../labels.js'
 
 // With a documentId we search one document. Without it we search all notes.
 export default function AskBox({ documentId = null }) {
@@ -57,7 +58,7 @@ export default function AskBox({ documentId = null }) {
           {answer.sources.map((source, number) => (
             <details key={number}>
               <summary>
-                Page {source.page_number}, {source.filename}
+                {place(source.kind, source.page_number)}, {source.filename}
               </summary>
               <blockquote>{source.text}</blockquote>
             </details>

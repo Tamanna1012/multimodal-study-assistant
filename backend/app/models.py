@@ -23,6 +23,7 @@ class Document(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(10), server_default="pdf")  # pdf, photo or audio
     filename: Mapped[str] = mapped_column(String(255))
     page_count: Mapped[int]
     pages_without_text: Mapped[int] = mapped_column(default=0)
@@ -38,7 +39,10 @@ class Document(Base):
 
 
 class Page(Base):
-    """The text of one PDF page. Keeping pages apart gives us page numbers later."""
+    """The text of one PDF page, one photo, or one part of a recording.
+
+    For audio, page_number is the minute in which the part starts.
+    """
 
     __tablename__ = "pages"
 

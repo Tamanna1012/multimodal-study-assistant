@@ -23,6 +23,7 @@ class SourceOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     document_id: int
+    kind: str
     filename: str
     page_number: int
     text: str

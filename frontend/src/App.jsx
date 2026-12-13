@@ -36,9 +36,9 @@ export default function App() {
     setDocuments((current) => current.map((item) => (item.id === id ? updated : item)))
   }
 
-  const handleUpload = (file) =>
+  const handleUpload = (kind, files) =>
     run('upload', async () => {
-      const added = await uploadDocument(file)
+      const added = await uploadDocument(kind, files)
       setDocuments((current) => [added, ...current])
       setSelectedId(added.id)
       await summarise(added.id)
@@ -91,7 +91,8 @@ export default function App() {
         ) : (
           <div className="empty">
             <h2>Start with your notes</h2>
-            <p>Upload a PDF to get a short summary, then ask questions about it.</p>
+            <p>Add a PDF, photos of handwritten notes or a lecture recording. You get a short summary and can
+              ask questions about it.</p>
           </div>
         )}
       </main>

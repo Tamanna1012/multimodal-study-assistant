@@ -14,12 +14,16 @@ class Settings(BaseSettings):
     database_url: str = ""
     gemini_model: str = "gemini-3.8-flash"
     gemini_backup_model: str = "gemini-3.5-flash-lite"
+    gemini_audio_model: str = "gemini-transcribe-1"
     gemini_embedding_model: str = "gemini-embedding-2"
     frontend_url: str = "http://localhost:5173"
 
     # These limits protect the free Gemini quota and the small free server.
     max_pdf_mb: int = 10
     max_pdf_pages: int = 50
+    max_photos: int = 5
+    max_photo_mb: int = 10
+    max_audio_mb: int = 20
     max_text_chars: int = 300_000
 
     # How many chunks to give Gemini, and how similar a chunk must be to count.
