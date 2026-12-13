@@ -1,0 +1,41 @@
+"""Start the API."""
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from app.auth import create_demo_user
+from app.config import settings
+from app.db import Base, SessionLocal, engine
+from app.errors import AppError
+from app.routes import documents
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(engine)
+    with SessionLocal() as db:
+        create_demo_user(db)
+    yield
+
+
+app = FastAPI(title="Multimodal Study Assistant", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_url],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(documents.router)
+
+
+@app.exception_handler(AppError)
+def show_app_error(request: Request, error: AppError):
+    return JSONResponse(status_code=error.status_code, content={"detail": error.message})
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}

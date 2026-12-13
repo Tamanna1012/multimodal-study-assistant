@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Editor and system files
+.vscode/
+.DS_Store
+
+# Local tool settings
+.claude/
