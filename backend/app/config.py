@@ -16,8 +16,10 @@ class Settings(BaseSettings):
     # Signs the login tokens. Anyone who knows it can log in as any user.
     jwt_secret: str = Field(min_length=32)
     login_hours: int = 24
-    gemini_model: str = "gemini-3.8-flash"
-    gemini_backup_model: str = "gemini-3.5-flash-lite"
+    # The larger gemini-3.8-flash allows only 20 free requests a day and was much
+    # slower in our tests, so it is the backup.
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_backup_model: str = "gemini-3.8-flash"
     gemini_audio_model: str = "gemini-transcribe-1"
     gemini_embedding_model: str = "gemini-embedding-2"
     frontend_url: str = "http://localhost:5173"

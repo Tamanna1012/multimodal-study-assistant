@@ -103,6 +103,7 @@ backend\.venv\Scripts\python eval\evaluate.py score
 * The free Render server sleeps after 15 minutes without visitors and takes about a minute to wake.
 * PDFs can have 10 MB and 50 pages. Photos go up 5 at a time. Audio can be 20 MB.
 * Each user gets 40 AI requests a day, and the whole app gets 200, because everyone shares one free Gemini quota.
+* The main model is `gemini-3.5-flash-lite`. The larger `gemini-3.8-flash` is only the backup, because its free tier stopped at 20 requests a day and it took up to 73 seconds for a simple question. Lite took about 2 seconds.
 * On the free Gemini tier, Google may use what you upload and people may review it. Do not upload private notes.
 * Handwriting and speech can be misread. The app shows the text it read, so you can check it.
 * Passwords cannot be reset yet.
