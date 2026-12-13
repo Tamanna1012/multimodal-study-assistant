@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { deleteDocument, listDocuments, summariseDocument, uploadDocument } from './api.js'
+import AskBox from './components/AskBox.jsx'
 import DocumentList from './components/DocumentList.jsx'
 import DocumentView from './components/DocumentView.jsx'
 import UploadBox from './components/UploadBox.jsx'
@@ -48,6 +49,7 @@ export default function App() {
     run('delete', async () => {
       await deleteDocument(document.id)
       setDocuments((current) => current.filter((item) => item.id !== document.id))
+      setSelectedId(null)
     })
   }
 
@@ -78,15 +80,18 @@ export default function App() {
         )}
         {selected ? (
           <DocumentView
+            key={selected.id}
             document={selected}
             busy={busy}
             onSummarise={() => run('summary', () => summarise(selected.id))}
             onDelete={() => handleDelete(selected)}
           />
+        ) : documents.length > 0 ? (
+          <AskBox />
         ) : (
           <div className="empty">
             <h2>Start with your notes</h2>
-            <p>Upload a PDF to get a short summary, the key points and the important terms.</p>
+            <p>Upload a PDF to get a short summary, then ask questions about it.</p>
           </div>
         )}
       </main>

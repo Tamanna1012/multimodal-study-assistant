@@ -14,12 +14,19 @@ class Settings(BaseSettings):
     database_url: str = ""
     gemini_model: str = "gemini-3.8-flash"
     gemini_backup_model: str = "gemini-3.5-flash-lite"
+    gemini_embedding_model: str = "gemini-embedding-2"
     frontend_url: str = "http://localhost:5173"
 
     # These limits protect the free Gemini quota and the small free server.
     max_pdf_mb: int = 10
     max_pdf_pages: int = 50
     max_text_chars: int = 300_000
+
+    # How many chunks to give Gemini, and how similar a chunk must be to count.
+    # The similarity limit is low on purpose, so it only removes clearly unrelated text
+    # and Gemini decides the rest. The test questions will show if it should be higher.
+    search_results: int = 6
+    min_similarity: float = 0.1
 
 
 settings = Settings()

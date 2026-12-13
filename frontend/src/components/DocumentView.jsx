@@ -1,4 +1,5 @@
 import Markdown from 'react-markdown'
+import AskBox from './AskBox.jsx'
 import { pages } from './DocumentList.jsx'
 
 export default function DocumentView({ document, busy, onSummarise, onDelete }) {
@@ -17,7 +18,7 @@ export default function DocumentView({ document, busy, onSummarise, onDelete }) 
       {document.pages_without_text > 0 && (
         <p className="notice">
           No text was found on {pages(document.pages_without_text)}. Scanned or image pages are not
-          part of this summary.
+          read.
         </p>
       )}
 
@@ -32,6 +33,8 @@ export default function DocumentView({ document, busy, onSummarise, onDelete }) 
           Create summary
         </button>
       )}
+
+      <AskBox documentId={document.id} />
     </article>
   )
 }

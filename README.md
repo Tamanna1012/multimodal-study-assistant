@@ -1,11 +1,11 @@
 # Multimodal Study Assistant
 
-A study helper that works from your own notes. Right now you can upload a PDF and get a short summary with the key points and important terms. I am building it in stages.
+A study helper that works from your own notes. Right now you can upload a PDF, get a short summary, and ask questions. Each answer shows the page it came from, and the app tells you when the answer is not in your notes. I am building it in stages.
 
 | Feature | Status |
 |---|---|
 | PDF upload and summary | Implemented |
-| Questions answered from your notes, with page numbers | Planned |
+| Questions answered from your notes, with page numbers | Implemented |
 | Handwritten photos and lecture audio | Planned |
 | Quizzes, weak topics and login | Planned |
 

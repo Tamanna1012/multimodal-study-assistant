@@ -4,6 +4,16 @@ export default function DocumentList({ documents, selectedId, onSelect, loading,
 
   return (
     <ul className="documents">
+      <li>
+        <button
+          className={selectedId === null ? 'selected' : ''}
+          aria-current={selectedId === null}
+          onClick={() => onSelect(null)}
+          disabled={disabled}
+        >
+          <span className="filename">All notes</span>
+        </button>
+      </li>
       {documents.map((document) => (
         <li key={document.id}>
           <button

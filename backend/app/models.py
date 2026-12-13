@@ -2,10 +2,13 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, ForeignKey, String, Text
+from pgvector.sqlalchemy import VECTOR
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
+
+EMBEDDING_SIZE = 768
 
 
 class User(Base):
@@ -31,6 +34,7 @@ class Document(Base):
     pages: Mapped[list["Page"]] = relationship(
         cascade="all, delete-orphan", order_by="Page.page_number"
     )
+    chunks: Mapped[list["Chunk"]] = relationship(cascade="all, delete-orphan")
 
 
 class Page(Base):
@@ -42,3 +46,18 @@ class Page(Base):
     document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
     page_number: Mapped[int]
     text: Mapped[str] = mapped_column(Text)
+
+
+class Chunk(Base):
+    """A small piece of one page, with a vector that stands for its meaning."""
+
+    __tablename__ = "chunks"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
+    page_number: Mapped[int]
+    text: Mapped[str] = mapped_column(Text)
+    # Empty until the first question. SQLite has no vector type, so it uses JSON.
+    embedding: Mapped[list[float] | None] = mapped_column(
+        VECTOR(EMBEDDING_SIZE).with_variant(JSON(none_as_null=True), "sqlite"), default=None
+    )

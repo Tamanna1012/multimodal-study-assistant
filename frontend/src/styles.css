@@ -54,6 +54,21 @@ article header { display: flex; justify-content: space-between; gap: 20px; align
 .summary ul { padding-left: 22px; }
 .summary li { margin-bottom: 6px; }
 
+.ask { max-width: 720px; }
+article .ask { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 28px; }
+h3 { font-size: 1.15rem; margin: 0 0 12px; }
+.ask form { display: flex; gap: 10px; }
+.ask input { flex: 1; min-width: 0; font: inherit; padding: 9px 14px; border: 1px solid #8b94a7; border-radius: 8px; }
+.ask .error { margin-top: 16px; }
+.answer { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; }
+.answer p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.question { font-weight: 600; }
+.answer-text { white-space: pre-wrap; }
+.not-found { color: var(--soft); }
+details { margin-top: 6px; }
+details summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+blockquote { margin: 8px 0 14px; padding-left: 14px; border-left: 3px solid var(--line); color: var(--soft); font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   aside { border-right: 0; border-bottom: 1px solid var(--line); }

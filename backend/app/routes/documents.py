@@ -12,7 +12,8 @@ from app.auth import get_current_user_id
 from app.config import settings
 from app.db import get_db
 from app.errors import AppError
-from app.models import Document, Page
+from app.models import Chunk, Document, Page
+from app.services.chunking import split_text
 from app.services.pdf import clean_text, extract_pages
 from app.services.summary import summarise
 
@@ -58,6 +59,11 @@ def upload_document(file: UploadFile, db: Db, user_id: UserId):
         page_count=len(pages),
         pages_without_text=pages.count(""),
         pages=[Page(page_number=number, text=text) for number, text in enumerate(pages, 1)],
+        chunks=[
+            Chunk(page_number=number, text=chunk)
+            for number, text in enumerate(pages, 1)
+            for chunk in split_text(text)
+        ],
     )
     db.add(document)
     db.commit()

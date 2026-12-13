@@ -68,3 +68,36 @@ def test_bad_key_does_not_try_backup(fake_gemini):
         gemini.generate_text("rules", "notes")
     assert error.value.status_code == 502
     assert len(models) == 1
+
+
+def fake_embedder(monkeypatch, result):
+    calls = []
+
+    def embed_content(**request):
+        calls.append(request)
+        if isinstance(result, Exception):
+            raise result
+        return SimpleNamespace(embeddings=[SimpleNamespace(values=v) for v in result])
+
+    client = SimpleNamespace(models=SimpleNamespace(embed_content=embed_content))
+    monkeypatch.setattr(gemini, "get_client", lambda: client)
+    return calls
+
+
+def test_each_text_gets_its_own_vector(monkeypatch):
+    calls = fake_embedder(monkeypatch, [[1.0], [2.0]])
+    assert gemini.embed_texts(["a", "b"]) == [[1.0], [2.0]]
+    assert [content.parts[0].text for content in calls[0]["contents"]] == ["a", "b"]
+
+
+def test_merged_vectors_are_rejected(monkeypatch):
+    fake_embedder(monkeypatch, [[1.0]])
+    with pytest.raises(AppError):
+        gemini.embed_texts(["a", "b"])
+
+
+def test_embedding_limit_is_explained(monkeypatch):
+    fake_embedder(monkeypatch, FakeApiError(429))
+    with pytest.raises(AppError) as error:
+        gemini.embed_texts(["a"])
+    assert error.value.status_code == 429

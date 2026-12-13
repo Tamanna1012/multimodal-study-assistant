@@ -30,3 +30,10 @@ export function uploadDocument(file) {
 export const summariseDocument = (id) => request(`/documents/${id}/summary`, { method: 'POST' })
 
 export const deleteDocument = (id) => request(`/documents/${id}`, { method: 'DELETE' })
+
+export const askQuestion = (question, documentId) =>
+  request('/questions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, document_id: documentId }),
+  })
