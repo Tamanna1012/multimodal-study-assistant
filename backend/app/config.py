@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     gemini_embedding_model: str = "gemini-embedding-2"
     frontend_url: str = "http://localhost:5173"
 
+    # A summary, question, quiz, photo set or recording counts as one request.
+    daily_requests_per_user: int = 40
+    daily_requests_total: int = 200
+
     # These limits protect the free Gemini quota and the small free server.
     max_pdf_mb: int = 10
     max_pdf_pages: int = 50

@@ -19,3 +19,7 @@ dist/
 
 # Local tool settings
 .claude/
+
+# Accuracy test: private notes and working files
+eval/notes/*
+!eval/notes/README.md

@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
+from app.limits import use_ai_request
 from app.routes.documents import Db, UserId, get_own_document
 from app.services.answer import answer_question
 from app.services.retrieval import search
@@ -41,5 +42,6 @@ class AnswerOut(BaseModel):
 def ask(body: QuestionIn, db: Db, user_id: UserId):
     if body.document_id is not None:
         get_own_document(body.document_id, db, user_id)  # Gives a 404 if it is not theirs.
+    use_ai_request(db, user_id)
     matches = search(db, user_id, body.question, body.document_id)
     return answer_question(body.question, matches)

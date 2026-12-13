@@ -16,6 +16,7 @@ from app.auth import get_current_user_id
 from app.config import settings
 from app.db import get_db
 from app.errors import AppError
+from app.limits import use_ai_request
 from app.models import Chunk, Document, Page
 from app.services.audio import read_audio
 from app.services.chunking import split_text
@@ -98,12 +99,14 @@ def upload_pdf(file: UploadFile, db: Db, user_id: UserId):
 def upload_photos(files: list[UploadFile], db: Db, user_id: UserId):
     if len(files) > settings.max_photos:
         raise AppError(413, f"Please choose up to {settings.max_photos} photos at a time.")
+    use_ai_request(db, user_id)
     texts = read_photos([read_upload(file, settings.max_photo_mb) for file in files])
     return save_document(db, user_id, "photo", files[0].filename, dict(enumerate(texts, 1)))
 
 
 @router.post("/audio", status_code=201, response_model=DocumentOut)
 def upload_audio(file: UploadFile, db: Db, user_id: UserId):
+    use_ai_request(db, user_id)
     parts = read_audio(read_upload(file, settings.max_audio_mb))
     return save_document(db, user_id, "audio", file.filename, parts)
 
@@ -121,9 +124,10 @@ def list_pages(document: OwnDocument):
 
 
 @router.post("/{document_id}/summary", response_model=DocumentOut)
-def create_summary(document: OwnDocument, db: Db):
+def create_summary(document: OwnDocument, db: Db, user_id: UserId):
     # A saved summary is reused, so opening it again costs no Gemini quota.
     if document.summary is None:
+        use_ai_request(db, user_id)
         document.summary = summarise([page.text for page in document.pages])
         db.commit()
     return document

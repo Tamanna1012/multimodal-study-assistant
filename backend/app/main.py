@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Multimodal Study Assistant", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url],
+    allow_origins=[settings.frontend_url.rstrip("/")],
     allow_methods=["*"],
     allow_headers=["*"],
 )

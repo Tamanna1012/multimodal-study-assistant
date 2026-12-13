@@ -8,6 +8,7 @@ from sqlalchemy import Integer, cast, func, select
 
 from app.config import settings
 from app.errors import AppError
+from app.limits import use_ai_request
 from app.models import Document, Quiz, QuizQuestion
 from app.routes.documents import Db, UserId, get_own_document
 from app.services.quiz import write_quiz
@@ -66,6 +67,7 @@ class TopicOut(BaseModel):
 @router.post("/quizzes", status_code=201, response_model=QuizOut)
 def create_quiz(body: QuizIn, db: Db, user_id: UserId):
     document = get_own_document(body.document_id, db, user_id)
+    use_ai_request(db, user_id)
     known_topics = db.scalars(
         select(QuizQuestion.topic)
         .join(Quiz)

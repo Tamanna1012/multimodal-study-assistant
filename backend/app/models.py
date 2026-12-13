@@ -93,3 +93,15 @@ class QuizQuestion(Base):
     explanation: Mapped[str] = mapped_column(Text)
     page_number: Mapped[int]
     chosen_option: Mapped[int | None] = mapped_column(default=None)  # Empty until answered.
+
+
+class AiRequest(Base):
+    """One row for each use of Gemini, so we can apply daily limits."""
+
+    __tablename__ = "ai_requests"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), index=True
+    )
