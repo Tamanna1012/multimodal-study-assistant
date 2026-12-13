@@ -1,15 +1,13 @@
 # Multimodal Study Assistant
 
-A study helper that works from your own notes. You can add a PDF, photos of handwritten notes or a lecture recording, get a short summary, and ask questions. Each answer shows the page, photo or minute it came from, and the app tells you when the answer is not in your notes. I am building it in stages.
+A study helper that works from your own notes. You can add a PDF, photos of handwritten notes or a lecture recording, get a short summary, ask questions, and take quizzes that show your weak topics. Each answer shows the page, photo or minute it came from, and the app tells you when the answer is not in your notes. I am building it in stages.
 
 | Feature | Status |
 |---|---|
 | PDF upload and summary | Implemented |
 | Questions answered from your notes, with page numbers | Implemented |
 | Handwritten photos and lecture audio | Implemented |
-| Quizzes, weak topics and login | Planned |
-
-There is no login yet, so run it only on your own computer.
+| Quizzes, weak topics and login | Implemented |
 
 ## Run it
 
@@ -25,7 +23,7 @@ copy .env.example .env
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-Fill in `backend/.env` before the last command. Then start the frontend in a second terminal:
+Fill in `backend/.env` before the last command. The file explains each value, including how to make `JWT_SECRET`. Then start the frontend in a second terminal:
 
 ```powershell
 cd frontend

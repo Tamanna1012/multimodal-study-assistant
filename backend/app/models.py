@@ -16,6 +16,7 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(255), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(255))
 
 
 class Document(Base):
@@ -23,7 +24,7 @@ class Document(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
-    kind: Mapped[str] = mapped_column(String(10), server_default="pdf")  # pdf, photo or audio
+    kind: Mapped[str] = mapped_column(String(10))  # pdf, photo or audio
     filename: Mapped[str] = mapped_column(String(255))
     page_count: Mapped[int]
     pages_without_text: Mapped[int] = mapped_column(default=0)
@@ -36,6 +37,7 @@ class Document(Base):
         cascade="all, delete-orphan", order_by="Page.page_number"
     )
     chunks: Mapped[list["Chunk"]] = relationship(cascade="all, delete-orphan")
+    quizzes: Mapped[list["Quiz"]] = relationship(cascade="all, delete-orphan")
 
 
 class Page(Base):
@@ -65,3 +67,29 @@ class Chunk(Base):
     embedding: Mapped[list[float] | None] = mapped_column(
         VECTOR(EMBEDDING_SIZE).with_variant(JSON(none_as_null=True), "sqlite"), default=None
     )
+
+
+class Quiz(Base):
+    __tablename__ = "quizzes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+    questions: Mapped[list["QuizQuestion"]] = relationship(
+        cascade="all, delete-orphan", order_by="QuizQuestion.id"
+    )
+
+
+class QuizQuestion(Base):
+    __tablename__ = "quiz_questions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    quiz_id: Mapped[int] = mapped_column(ForeignKey("quizzes.id"), index=True)
+    topic: Mapped[str] = mapped_column(String(80))
+    question: Mapped[str] = mapped_column(Text)
+    options: Mapped[list[str]] = mapped_column(JSON)
+    correct_option: Mapped[int]
+    explanation: Mapped[str] = mapped_column(Text)
+    page_number: Mapped[int]
+    chosen_option: Mapped[int | None] = mapped_column(default=None)  # Empty until answered.

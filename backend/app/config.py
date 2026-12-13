@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
@@ -12,6 +13,9 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     database_url: str = ""
+    # Signs the login tokens. Anyone who knows it can log in as any user.
+    jwt_secret: str = Field(min_length=32)
+    login_hours: int = 24
     gemini_model: str = "gemini-3.8-flash"
     gemini_backup_model: str = "gemini-3.5-flash-lite"
     gemini_audio_model: str = "gemini-transcribe-1"
@@ -31,6 +35,12 @@ class Settings(BaseSettings):
     # and Gemini decides the rest. The test questions will show if it should be higher.
     search_results: int = 6
     min_similarity: float = 0.1
+
+    quiz_questions: int = 5
+    quiz_chunks: int = 12
+    # A topic is weak below this percent, once it has enough answers to judge.
+    weak_topic_percent: int = 60
+    weak_topic_min_answers: int = 3
 
 
 settings = Settings()

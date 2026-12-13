@@ -2,6 +2,7 @@ import Markdown from 'react-markdown'
 import AskBox from './AskBox.jsx'
 import { count } from '../labels.js'
 import NotesText from './NotesText.jsx'
+import QuizBox from './QuizBox.jsx'
 
 export default function DocumentView({ document, busy, onSummarise, onDelete }) {
   return (
@@ -43,6 +44,7 @@ export default function DocumentView({ document, busy, onSummarise, onDelete }) 
       )}
 
       <AskBox documentId={document.id} />
+      <QuizBox document={document} />
     </article>
   )
 }
