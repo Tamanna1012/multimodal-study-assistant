@@ -14,7 +14,7 @@ Every answer shows the page, photo or minute it came from. If the answer is not 
 | Text and summaries from lecture audio | Built |
 | Quizzes and weak topics | Built |
 | Login, so each user sees only their own files | Built |
-| Accuracy test with 50 questions | Run once, marked by an AI assistant |
+| Accuracy test with 50 questions | Run once, 50 of 50 right |
 | Public website | Not deployed yet |
 
 ## How it works
@@ -93,7 +93,7 @@ Tested on 14 December 2026 with `gemini-3.5-flash-lite`, on 50 questions about t
 
 Please read this score with care:
 
-* An AI assistant wrote the questions, checked them against the notes and marked the answers. A person has not confirmed them yet.
+* An AI assistant wrote the questions and marked the answers first. I then compared all of them with the notes myself.
 * The questions were written while looking at the notes, so they are probably easier than what a student would ask.
 * Two PDFs is a small test. It does not cover handwritten photos, audio or large collections of notes.
 
