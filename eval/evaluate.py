@@ -1,4 +1,4 @@
-"""Measure how good the answers are, using questions checked by a person.
+"""Measure how good the answers are, using questions checked against the notes.
 
   python eval/evaluate.py run     ask every question and save the answers
   python eval/evaluate.py score   count the results after you mark the answers
@@ -8,10 +8,11 @@ questions.csv columns:
   answerable       yes or no
   expected_answer  empty when answerable is no
   expected_pages   for example 4 or 4;5
-  checked          yes, once a person has compared the row with the notes
+  checked          yes if a person compared the row with the notes, ai if an AI did
 
-The run adds the answers to results/answers.csv. A person then fills in its "correct"
-column with yes or no. No AI marks the answers.
+The run adds the answers to results/answers.csv. Then fill in its "correct" column:
+yes or no when a person marks the answer, "yes (ai)" or "no (ai)" when an AI does.
+The report says how much was done by a person, so the two are never confused.
 """
 
 import csv
@@ -39,9 +40,10 @@ QUESTIONS = EVAL / "questions.csv"
 ANSWERS = EVAL / "results" / "answers.csv"
 REPORT = EVAL / "results" / "report.md"
 SECONDS_BETWEEN_QUESTIONS = 6  # Stays well under the free limit for each minute.
+MARKS = ("yes", "no", "yes (ai)", "no (ai)")
 ANSWER_FIELDS = [
     "id", "question", "answerable", "expected_answer", "answer", "found",
-    "expected_pages", "searched_pages", "cited_pages", "top_similarity", "correct",
+    "expected_pages", "searched_pages", "cited_pages", "top_similarity", "checked", "correct",
 ]  # fmt: skip
 
 
@@ -65,7 +67,7 @@ def check_questions(rows: list[dict]) -> None:
         sys.exit("Two questions have the same id.")
     for row in rows:
         name = f"Question {row['id']}"
-        if row["checked"].lower() != "yes":
+        if row["checked"].lower() not in ("yes", "ai"):
             sys.exit(f"{name} is not checked yet. Compare it with the notes first.")
         if row["answerable"].lower() not in ("yes", "no"):
             sys.exit(f"{name} needs yes or no under answerable.")
@@ -118,6 +120,7 @@ def run() -> None:
                     "searched_pages": join_pages(matches),
                     "cited_pages": join_pages(answer.sources),
                     "top_similarity": round(matches[0].similarity, 3) if matches else "",
+                    "checked": row["checked"].lower(),
                     "correct": "",
                 }
             )
@@ -134,14 +137,14 @@ def join_pages(matches) -> str:
 def make_report(rows: list[dict]) -> str:
     inside = [row for row in rows if row["answerable"] == "yes"]
     outside = [row for row in rows if row["answerable"] == "no"]
-    unmarked = [row["id"] for row in inside if row["correct"].lower() not in ("yes", "no")]
+    unmarked = [row["id"] for row in inside if row["correct"].lower() not in MARKS]
     if unmarked:
         sys.exit(f"Write yes or no under correct for questions: {', '.join(unmarked)}")
 
     def shares_page(row: dict, column: str) -> bool:
         return bool(set(row["expected_pages"].split(";")) & set(row[column].split(";")))
 
-    right = sum(row["correct"].lower() == "yes" for row in inside)
+    right = sum(row["correct"].lower().startswith("yes") for row in inside)
     refused = sum(row["found"] == "no" for row in outside)
     lines = [
         ("Right overall", right + refused, len(rows)),
@@ -155,9 +158,14 @@ def make_report(rows: list[dict]) -> str:
         for name, count, total in lines
         if total
     )
+    checked = sum(row["checked"] == "yes" for row in rows)
+    marked = sum(row["correct"].lower() in ("yes", "no") for row in inside)
     return (
         f"Scored on {date.today()} with {settings.gemini_model} and "
-        f"{settings.gemini_embedding_model}. A person marked the answers.\n\n"
+        f"{settings.gemini_embedding_model}.\n\n"
+        f"A person checked {checked} of {len(rows)} questions and marked {marked} of "
+        f"{len(inside)} answers. An AI assistant did the rest. Whether the app said "
+        f"\"not found\" is counted by the script.\n\n"
         f"| Measure | Count | Percent |\n|---|---|---|\n{table}\n"
     )
 

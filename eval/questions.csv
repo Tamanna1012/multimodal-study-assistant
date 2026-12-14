@@ -1,1 +1,51 @@
-id,document,question,answerable,expected_answer,expected_pages,checked
+﻿id,document,question,answerable,expected_answer,expected_pages,checked
+1,DIP_Complete_Study_Guide (1).pdf,What operation in the frequency domain replaces convolution in the spatial domain?,yes,"Multiplication: G(u,v) = F(u,v) x H(u,v)",5;25,ai
+2,DIP_Complete_Study_Guide (1).pdf,"After taking the inverse DFT, which part of the result do we keep?",yes,The real part,5;25,ai
+3,DIP_Complete_Study_Guide (1).pdf,Where does the DC component sit in the spectrum before centering?,yes,At the corners,5;25,ai
+4,DIP_Complete_Study_Guide (1).pdf,Which parts of an image are high frequency and so get blurred by a low pass filter?,yes,Edges (noise is high frequency too),7,ai
+5,DIP_Complete_Study_Guide (1).pdf,Why does the ideal low pass filter produce ripples around edges?,yes,"Its sharp cutoff corresponds to a sinc function in the spatial domain, which oscillates",7;25,ai
+6,DIP_Complete_Study_Guide (1).pdf,What is the value of a Butterworth low pass filter exactly at the cutoff frequency?,yes,0.5 (50 percent of maximum),8;26,ai
+7,DIP_Complete_Study_Guide (1).pdf,What happens to a Butterworth filter when its order is increased?,yes,"The transition gets sharper, closer to an ideal filter, with more ringing",8;26,ai
+8,DIP_Complete_Study_Guide (1).pdf,What do you get when you take the inverse DFT of a Gaussian?,yes,Another Gaussian,8;26,ai
+9,DIP_Complete_Study_Guide (1).pdf,"In the 4x4 ideal low pass example with D0 = 0.5, what value does every output pixel have?",yes,0.5,9;10,ai
+10,DIP_Complete_Study_Guide (1).pdf,How can you get a Gaussian high pass filter from a Gaussian low pass filter?,yes,Subtract it from 1: GHPF = 1 - GLPF,11;27,ai
+11,DIP_Complete_Study_Guide (1).pdf,What is subtracted from the original image in unsharp masking?,yes,A blurred (low pass filtered) version of the same image,11;26,ai
+12,DIP_Complete_Study_Guide (1).pdf,What does high boost filtering become when A equals 1?,yes,Normal unsharp masking,12;26,ai
+13,DIP_Complete_Study_Guide (1).pdf,What constant multiplies D squared in the centred Laplacian transfer function?,yes,"Minus 39.48, which is -4*PI^2",13;26;30,ai
+14,DIP_Complete_Study_Guide (1).pdf,Name the two properties of intensity that segmentation algorithms are based on.,yes,Discontinuity and similarity,14;27,ai
+15,DIP_Complete_Study_Guide (1).pdf,"In the point detection example, what is R for the pixel with value 80?",yes,243,15;30,ai
+16,DIP_Complete_Study_Guide (1).pdf,When is a pixel marked as an isolated point?,yes,When the absolute value of the response R is greater than the threshold T,14;27,ai
+17,DIP_Complete_Study_Guide (1).pdf,"Which give thinner edges, first order or second order derivatives?",yes,Second order (the Laplacian),15;17;28,ai
+18,DIP_Complete_Study_Guide (1).pdf,"What size are the Roberts masks, and which gradients do they compute?",yes,2x2 masks that compute diagonal gradients,16;27,ai
+19,DIP_Complete_Study_Guide (1).pdf,Why is Sobel better than Prewitt?,yes,"The centre row or column has weight 2, which gives better averaging and noise suppression",16;27,ai
+20,DIP_Complete_Study_Guide (1).pdf,Which Sobel mask finds vertical edges?,yes,Gx,27;30,ai
+21,DIP_Complete_Study_Guide (1).pdf,"How many directions do the Kirsch kernels check, and how is the final edge strength chosen?",yes,"8 directions, and the maximum response is used",17;27,ai
+22,DIP_Complete_Study_Guide (1).pdf,What does LoG stand for?,yes,Laplacian of Gaussian,17,ai
+23,DIP_Complete_Study_Guide (1).pdf,"In a histogram with two peaks, where should the threshold be placed?",yes,In the valley between the two peaks,18;28,ai
+24,DIP_Complete_Study_Guide (1).pdf,"In iterative thresholding, how is the new threshold calculated?",yes,The average of the two group means: (mu1 + mu2) / 2,18;28,ai
+25,DIP_Complete_Study_Guide (1).pdf,When should adaptive thresholding be used instead of one global threshold?,yes,When lighting is uneven or the background varies,19;28,ai
+26,DIP_Complete_Study_Guide (1).pdf,"In the region growing example with seed value 7 and threshold 2, how many pixels are in the final region?",yes,"4 pixels (values 7, 6, 5 and 5)",20,ai
+27,DIP_Complete_Study_Guide (1).pdf,Which data structure is used in region splitting and merging?,yes,A quadtree,21;29,ai
+28,DIP_Complete_Study_Guide (1).pdf,"In the 8x8 splitting example, which of the four regions did not need to be split?",yes,Regions a and c,21,ai
+29,DIP_Complete_Study_Guide (1).pdf,"In erosion, when does a pixel stay 1?",yes,Only when all pixels under the structuring element match 1s in the image,22;29,ai
+30,DIP_Complete_Study_Guide (1).pdf,"Which morphological operation removes small noise but keeps the shape of larger objects, and what are its steps?",yes,Opening: erosion followed by dilation,23;29,ai
+31,Deepfake Project Explanation Hinglish.pdf,"What is a deepfake, according to these notes?",yes,A fake video made with AI in which someone's face or expression is changed,1,ai
+32,Deepfake Project Explanation Hinglish.pdf,Training ke liye kaunse datasets use hote hain?,yes,FF++ and DF40,2,ai
+33,Deepfake Project Explanation Hinglish.pdf,What does the temporal transformer do?,yes,It compares frames with each other to find things like flicker or strange movement,1,ai
+34,Deepfake Project Explanation Hinglish.pdf,IoU kya batata hai?,yes,How much the highlighted area matches the area that is really fake,2,ai
+35,Deepfake Project Explanation Hinglish.pdf,How is the report generated?,yes,"From fixed templates, not with a model like ChatGPT",2,ai
+36,DIP_Complete_Study_Guide (1).pdf,How does Otsu's method choose the best threshold?,no,,,ai
+37,DIP_Complete_Study_Guide (1).pdf,What are the steps of the Canny edge detector?,no,,,ai
+38,DIP_Complete_Study_Guide (1).pdf,How does histogram equalization improve contrast?,no,,,ai
+39,DIP_Complete_Study_Guide (1).pdf,How does the Hough transform find straight lines?,no,,,ai
+40,DIP_Complete_Study_Guide (1).pdf,What is the watershed algorithm used for?,no,,,ai
+41,DIP_Complete_Study_Guide (1).pdf,How does a homomorphic filter separate illumination and reflectance?,no,,,ai
+42,DIP_Complete_Study_Guide (1).pdf,What is a notch filter used for?,no,,,ai
+43,DIP_Complete_Study_Guide (1).pdf,How do you convert an RGB image to HSI?,no,,,ai
+44,DIP_Complete_Study_Guide (1).pdf,What are the main steps of JPEG compression?,no,,,ai
+45,DIP_Complete_Study_Guide (1).pdf,What is the time complexity of the fast Fourier transform?,no,,,ai
+46,DIP_Complete_Study_Guide (1).pdf,How does the Wiener filter restore a blurred image?,no,,,ai
+47,DIP_Complete_Study_Guide (1).pdf,Who is the author of this study guide?,no,,,ai
+48,Deepfake Project Explanation Hinglish.pdf,What accuracy did the model get on Celeb-DF?,no,,,ai
+49,Deepfake Project Explanation Hinglish.pdf,What learning rate was used for training?,no,,,ai
+50,Deepfake Project Explanation Hinglish.pdf,Project ki team mein kitne log hain?,no,,,ai

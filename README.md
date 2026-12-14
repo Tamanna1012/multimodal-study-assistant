@@ -14,7 +14,7 @@ Every answer shows the page, photo or minute it came from. If the answer is not 
 | Text and summaries from lecture audio | Built |
 | Quizzes and weak topics | Built |
 | Login, so each user sees only their own files | Built |
-| Accuracy test with 50 questions | Tool built, not run yet |
+| Accuracy test with 50 questions | Run once, marked by an AI assistant |
 | Public website | Not deployed yet |
 
 ## How it works
@@ -78,13 +78,28 @@ cd backend
 .venv\Scripts\python -m pytest
 ```
 
-There are 109 automated tests. They cover the app's own code, such as page numbers, privacy, limits and errors. Gemini is replaced by a fake in these tests, so they say nothing about how good its answers are.
+There are 110 automated tests. They cover the app's own code, such as page numbers, privacy, limits and errors. Gemini is replaced by a fake in these tests, so they say nothing about how good its answers are.
 
 ## Accuracy
 
-Not measured yet. The plan is 50 questions about real notes, some of which the notes do not answer. I check every question and mark every answer myself. The results will go here, good or bad.
+Tested on 14 December 2026 with `gemini-3.5-flash-lite`, on 50 questions about two PDFs: a 31 page guide to digital image processing and a 3 page project note in Hinglish.
 
-To run it, put the PDFs in `eval/notes`, fill in `eval/questions.csv`, and use:
+| Measure | Result |
+|---|---|
+| Right overall | 50 of 50 |
+| Answer is in the notes, and the app got it right | 35 of 35 |
+| Answer is in the notes, and the app cited a right page | 35 of 35 |
+| Answer is not in the notes, and the app said so | 15 of 15 |
+
+Please read this score with care:
+
+* An AI assistant wrote the questions, checked them against the notes and marked the answers. A person has not confirmed them yet.
+* The questions were written while looking at the notes, so they are probably easier than what a student would ask.
+* Two PDFs is a small test. It does not cover handwritten photos, audio or large collections of notes.
+
+Every question and answer is in [eval/results/answers.csv](eval/results/answers.csv). The PDFs are not in this repository.
+
+To run it yourself, put the PDFs in `eval/notes`, fill in `eval/questions.csv`, and use:
 
 ```powershell
 backend\.venv\Scripts\python eval\evaluate.py run

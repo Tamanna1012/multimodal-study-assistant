@@ -18,7 +18,7 @@ def question(**changes):
 
 
 def result(answerable="yes", found="yes", correct="yes", searched="4;7", cited="4"):
-    return {"id": "1", "answerable": answerable, "found": found, "correct": correct,
+    return {"id": "1", "checked": "yes", "answerable": answerable, "found": found, "correct": correct,
             "expected_pages": "4;5", "searched_pages": searched, "cited_pages": cited}  # fmt: skip
 
 
@@ -50,6 +50,13 @@ def test_report_counts():
     assert "search found the right page | 2 of 3 | 67%" in report
     assert "cited the right page | 1 of 3 | 33%" in report
     assert "app said so | 1 of 2 | 50%" in report
+
+
+def test_report_says_what_an_ai_did():
+    rows = [result(), result(correct="yes (ai)") | {"checked": "ai"}, result(correct="no (ai)")]
+    report = evaluate.make_report(rows)
+    assert "A person checked 2 of 3 questions and marked 1 of 3 answers" in report
+    assert "right answer | 2 of 3 | 67%" in report
 
 
 def test_unmarked_answers_give_no_report():
