@@ -1,5 +1,7 @@
 # Multimodal Study Assistant
 
+**Try it: https://multimodal-study-assistant.vercel.app** (the first visit can take about a minute, while the free server wakes up)
+
 Study notes come in many forms: PDFs, notebook pages and lecture recordings. This app puts them in one place. It summarises them, answers questions from them, and makes quizzes that show which topics need more work.
 
 Every answer shows the page, photo or minute it came from. If the answer is not in the notes, the app says so.
@@ -15,7 +17,7 @@ Every answer shows the page, photo or minute it came from. If the answer is not 
 | Quizzes and weak topics | Built |
 | Login, so each user sees only their own files | Built |
 | Accuracy test with 50 questions | Run once, 50 of 50 right |
-| Public website | Not deployed yet |
+| Public website | [Live](https://multimodal-study-assistant.vercel.app) |
 
 ## How it works
 

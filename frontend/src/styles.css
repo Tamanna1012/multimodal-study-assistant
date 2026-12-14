@@ -70,7 +70,7 @@ h3 { font-size: 1.15rem; margin: 0 0 12px; }
 .notes-text p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
 h4 { margin: 0; font-size: 0.85rem; color: var(--soft); }
 details { margin-top: 6px; }
-details summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+details summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; overflow-wrap: anywhere; }
 blockquote { margin: 8px 0 14px; padding-left: 14px; border-left: 3px solid var(--line); color: var(--soft); font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-align: left; overflow-wrap: anywhere; }
