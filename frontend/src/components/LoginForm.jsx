@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { logIn, signUp } from '../api.js'
+import WakingNote from './WakingNote.jsx'
 
 export default function LoginForm({ onLogin, notice }) {
   const [isNew, setIsNew] = useState(false)
@@ -54,6 +55,7 @@ export default function LoginForm({ onLogin, notice }) {
         <button className="button" disabled={busy}>
           {isNew ? 'Create account' : 'Log in'}
         </button>
+        {busy && <WakingNote />}
       </form>
       <button
         className="link"

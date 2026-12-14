@@ -1,6 +1,7 @@
 // Every call to the backend goes through this file.
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+// A slash at the end would give addresses like //users, which the backend does not know.
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '')
 const TOKEN_KEY = 'study-assistant-token'
 
 export const hasToken = () => localStorage.getItem(TOKEN_KEY) !== null

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { clearToken, getUser, hasToken, onLoginEnded, saveToken } from './api.js'
 import LoginForm from './components/LoginForm.jsx'
+import WakingNote from './components/WakingNote.jsx'
 import Workspace from './components/Workspace.jsx'
 
 export default function App() {
@@ -30,7 +31,14 @@ export default function App() {
     setEmail(session.email)
   }
 
-  if (checking) return <p className="login">Loading…</p>
+  if (checking) {
+    return (
+      <div className="login">
+        <p>Loading…</p>
+        <WakingNote />
+      </div>
+    )
+  }
   if (!email) return <LoginForm onLogin={handleLogin} notice={notice} />
   return <Workspace email={email} onLogOut={() => logOut()} />
 }
